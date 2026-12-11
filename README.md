@@ -2,7 +2,7 @@
 
 Which website visitors will leave a request for a car subscription? This project predicts it from Google Analytics data of SberAutoPodpiska (1.86M visits and 15.7M events, May to December 2021) and serves the predictions as a daily batch job and a real-time API.
 
-The service is built for production: features come from raw visits, production features are tested against the training features, traffic drift is monitored, and everything runs in Docker with CI.
+Features are computed from raw visits by the same code in training and serving, a parity test checks that both paths agree, traffic drift is monitored, and the service runs in Docker with CI.
 
 ## Results
 
@@ -13,7 +13,7 @@ Tested once on December 2021, after every choice was made on November:
 | Blend of LightGBM, XGBoost and CatBoost | session start: where to spend the marketing budget | **0.685** | 2.8x | 55% of conversions |
 | LightGBM with the first 3 events | early session: whom to offer a chat or a callback | **0.780** | 3.7x | 71% of conversions |
 
-Only 2.9% of visits convert. A model on raw attributes reached 0.612 under the same honest split. November and December scores are almost the same (0.687 and 0.685, 0.791 and 0.780), so the result is stable.
+Only 2.9% of visits convert. A model on raw attributes reached 0.612 under the same time split. November and December scores are almost the same (0.687 and 0.685, 0.791 and 0.780), so the result is stable.
 
 ## Main decisions
 
@@ -39,7 +39,7 @@ flowchart LR
 
 - **`src/features.py`** builds all 90 features from a raw visit. The API and the batch job share it.
 - **Category stats** (past and recent conversion of every source, campaign, city and device) are rebuilt daily. **Visitor history** is rebuilt daily and updated after every visit, so a second visit on the same day already knows about the first.
-- **`tests/test_parity.py`** proves that production features equal the training features on a full December day, and that the API replaying 300 visits one by one returns the same scores as the batch job. It found two real training-serving bugs while it was being written.
+- **`tests/test_parity.py`** checks that production features equal the training features on a full December day, and that the API replaying 300 visits one by one returns the same scores as the batch job. It found two real training-serving bugs while it was being written.
 - **`src/monitor.py`** reports the PSI of the model's probability, of behaviour features and of the traffic mix, the share of unseen categories, and ROC-AUC once outcomes arrive. It flags the December drift that the data audit found.
 
 Details: [reports/07_pipeline_api.md](reports/07_pipeline_api.md).

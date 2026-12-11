@@ -105,7 +105,7 @@ results["Blend (rank average of 3)"] = roc_auc_score(valid["target"], blend)
 
 for k, v in results.items():
     print(f"{k:28s} valid AUC={v:.4f}")
-print("best iterations — XGBoost:", xgb_model.best_iteration, "| CatBoost:", cb.get_best_iteration())
+print("best iterations: XGBoost:", xgb_model.best_iteration, "| CatBoost:", cb.get_best_iteration())
 
 # %% [markdown]
 # ## 4. Second use case: early-session model

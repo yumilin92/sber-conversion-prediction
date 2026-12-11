@@ -2,7 +2,7 @@
 # # 05. Final model and the December test
 #
 # Chosen on November: feature set **E5** (no raw campaign / ad IDs), LightGBM with `num_leaves=127`.
-# Now we retrain on **May–November** and score **December once**.
+# Retrain on **May–November** and score **December once**.
 
 # %%
 import warnings
@@ -37,7 +37,7 @@ proba = model.predict_proba(test[E5])[:, 1]
 
 auc = roc_auc_score(test["target"], proba)
 ap = average_precision_score(test["target"], proba)
-print(f"December test — ROC-AUC: {auc:.4f} | PR-AUC: {ap:.4f} (random = {test['target'].mean():.4f})")
+print(f"December test ROC-AUC: {auc:.4f} | PR-AUC: {ap:.4f} (random = {test['target'].mean():.4f})")
 
 # %% [markdown]
 # ## What the score means for the business

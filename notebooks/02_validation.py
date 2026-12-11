@@ -54,19 +54,19 @@ def fit_score(train, test):
 
 results = {}
 
-# A. Random split — the most common default
+# A. Random split (the most common default)
 tr, te = train_test_split(df, test_size=0.2, stratify=df["target"], random_state=42)
 results["A. random split"] = (fit_score(tr, te), len(te), te["target"].mean())
 overlap = te["client_id"].isin(set(tr["client_id"])).mean()
 print(f"A: share of test sessions whose visitor is also in train: {overlap:.1%}")
 
-# B. Random split by visitor — a visitor is entirely in train or entirely in test
+# B. Random split by visitor: a visitor is entirely in train or entirely in test
 gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
 i_tr, i_te = next(gss.split(df, groups=df["client_id"]))
 tr, te = df.iloc[i_tr], df.iloc[i_te]
 results["B. random split by visitor"] = (fit_score(tr, te), len(te), te["target"].mean())
 
-# C. Time split — train on the past, test on the future
+# C. Time split: train on the past, test on the future
 train = df[df["visit_dt"] < "2021-11-01"]
 valid = df[(df["visit_dt"] >= "2021-11-01") & (df["visit_dt"] < "2021-12-01")]
 test = df[df["visit_dt"] >= "2021-12-01"]

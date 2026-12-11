@@ -75,7 +75,7 @@ for col in ["utm_source", "utm_medium", "utm_campaign", "utm_adcontent", "geo_ci
         table, prior = rolling_rate(col, days)
         df = df.merge(table, on=["visit_day", col], how="left")
 
-# overall site conversion over the last 7 days — captures the general trend
+# overall site conversion over the last 7 days, to capture the general trend
 _, prior7 = rolling_rate("utm_medium", 7)
 df["site_cr_7d"] = df["visit_day"].map(prior7)
 

@@ -14,12 +14,12 @@ Notebook: `notebooks/10_hypotheses.ipynb`
 
 | Question | Group A | Group B | Difference | 95% CI | Relative | Client level |
 |---|---|---|---|---|---|---|
-| Organic vs paid | **4.44%** | 2.34% | +2.10 pp | [2.04, 2.17] | **+90%** | +96% ✓ |
-| Mobile vs desktop | 2.80% | 3.32% | −0.51 pp | [−0.58, −0.45] | −16% | −14% ✓ |
-| Moscow & SPb vs other cities | 2.99% | 2.78% | +0.20 pp | [0.15, 0.25] | +7% | +11% ✓ |
-| Social ads vs other paid | **1.55%** | 2.53% | −0.98 pp | [−1.03, −0.92] | **−39%** | −43% ✓ |
+| Organic vs paid | **4.44%** | 2.34% | +2.10 pp | [2.04, 2.17] | **+90%** | +96% |
+| Mobile vs desktop | 2.80% | 3.32% | −0.51 pp | [−0.58, −0.45] | −16% | −14% |
+| Moscow & SPb vs other cities | 2.99% | 2.78% | +0.20 pp | [0.15, 0.25] | +7% | +11% |
+| Social ads vs other paid | **1.55%** | 2.53% | −0.98 pp | [−1.03, −0.92] | **−39%** | −43% |
 
-All p-values are far below 0.001. The client-level results point the same way, so the conclusions are robust.
+All p-values are far below 0.001. The client-level results point the same way, so repeated visits by the same client do not drive the conclusions.
 
 ## Statistical significance is not importance
 
